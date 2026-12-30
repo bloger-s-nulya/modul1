@@ -109,6 +109,19 @@ meter{display:block;width:100%;height:18px;accent-color:#668a0b}
 section[id],textarea{scroll-margin-top:18px}
 @media(max-width:700px){.field,.readout{padding:16px}.actions button{width:100%}.num{margin-right:8px}.field .example{padding:12px}}
 @media print{button,.actions,.entry a{display:none}.field{break-inside:avoid}}
+/* Списки и словари модуля 1 */
+main dl{margin:20px 0;display:block}
+main dl dt{position:relative;padding:18px 0 0 27px;margin:0;font-weight:800;line-height:1.35;break-after:avoid;overflow-wrap:anywhere}
+main dl dt::before,main ul>li::before{content:"";position:absolute;left:2px;top:calc(18px + .675em - 6px);width:12px;height:12px;border-radius:50%;background:#d4f659;border:2px solid #252b20;box-sizing:border-box}
+main dl dd{margin:5px 0 0;padding:0 0 18px 27px;line-height:1.55}
+main dl dd+dt{border-top:1px solid #cbd0c8}
+main dl dt:first-child{padding-top:0}
+main dl dt:first-child::before{top:calc(.675em - 6px)}
+main dl dd:last-child{padding-bottom:0}
+main ul,main #answer ul{list-style:none;padding-left:0}
+main ul>li{position:relative;padding-left:27px;margin:12px 0;line-height:1.5}
+main ul>li::before{top:calc(.75em - 6px)}
+@media print{main dl dt::before,main ul>li::before{print-color-adjust:exact}}
 </style></head><body>
 <header id="top"><div class="wrap"><div class="label">FitStars · Блогер с нуля · Модуль 1 · Урок 3</div>
 <h1>Зачем вести блог и&nbsp;о&nbsp;чём говорить<br><span>Как найти свою тему</span></h1>

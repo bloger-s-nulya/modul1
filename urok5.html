@@ -7,7 +7,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Модуль 1. Урок 5 — Профиль который цепляет: настройка за один вечер</title>
+<title>Модуль 1. Урок 5 – Профиль, который цепляет. Настройка за один вечер</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -32,603 +32,407 @@
     --radius-pill:   999px;
     --shadow-sm:     0 1px 2px rgba(16,18,20,.04), 0 1px 1px rgba(16,18,20,.03);
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .hero { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 56px 32px 48px; }
-  .hero-inner { max-width: 880px; margin: 0 auto; }
-  .eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 20px; display: block; }
-  .title-block { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; margin-bottom: 24px; }
-  .stamp { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; margin-top: 10px; }
-  .title-text { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 3.5vw, 38px); line-height: 1.15; letter-spacing: -0.02em; }
-  .hero-lead { font-size: 17px; font-weight: 500; line-height: 1.6; color: var(--ink-2); max-width: 620px; }
-  .meta-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; color: var(--ink-2); }
-  .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); flex-shrink: 0; }
-  .chip-dot.accent { background: var(--accent); }
-  .nav-bar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 32px; }
-  .nav-inner { max-width: 880px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2px; scrollbar-width: none; }
-  .nav-inner::-webkit-scrollbar { display: none; }
-  .nav-btn { display: inline-flex; align-items: center; gap: 7px; padding: 12px 12px; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--ink-2); border: none; background: transparent; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s, border-color .15s, background .15s; border-radius: 8px 8px 0 0; }
-  .nav-btn:hover { color: var(--ink); background: var(--bg-muted); }
-  .nav-btn.active { color: var(--ink); border-bottom-color: var(--accent); background: transparent; }
-  .nav-num { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--accent-ink); }
-  .page-wrap { max-width: 880px; margin: 0 auto; padding: 0 32px 100px; }
-  .section { padding-top: 60px; }
-  .section-alt { margin: 48px -32px 0; padding: 48px 32px 8px; background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .section-alt + .section { padding-top: 60px; }
-  @media (max-width: 640px) { .section-alt { margin: 48px -20px 0; padding: 40px 20px 8px; } }
-  .section-label { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; margin-bottom: 6px; }
-  .section-num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--ink-3); flex-shrink: 0; }
-  .section-title { font-family: var(--font-display); font-weight: 500; font-size: 26px; letter-spacing: -0.01em; margin-bottom: 4px; line-height: 1.2; }
-  .section-title-hl { background-image: linear-gradient(transparent 52%, var(--accent) 52%, var(--accent) 94%, transparent 94%); padding: 0 3px; }
-  .section-hr { height: 1px; background: var(--line); border: none; margin: 20px 0 28px; }
-  .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px 28px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
-  .card-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
-  .card h3 { font-family: var(--font-body); font-weight: 700; font-size: 18px; margin-bottom: 10px; line-height: 1.3; }
-  .card p, .card li { color: var(--ink-2); font-size: 15px; line-height: 1.65; }
-  .key-point { display: flex; gap: 16px; background: var(--bg-soft); border-radius: var(--radius-md); padding: 18px 22px; border-left: 3px solid var(--accent); margin-bottom: 16px; }
-  .key-point-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; padding-top: 3px; flex-shrink: 0; }
-  .key-point p { margin: 0; font-weight: 600; font-size: 15px; line-height: 1.55; color: var(--ink); }
-  .formula { background: var(--ink); color: #fff; border-radius: var(--radius-md); padding: 20px 24px; margin-bottom: 16px; }
-  .formula-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A8E94; margin-bottom: 10px; }
-  .formula-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
-  .formula-step { background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
-  .formula-arrow { color: var(--accent); font-family: var(--font-mono); font-size: 16px; }
-  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-  .compare-card { border-radius: var(--radius-md); padding: 20px; font-size: 14px; line-height: 1.6; }
-  .compare-bad { background: #FFF5F5; border: 1px solid #FCCACA; }
-  .compare-good { background: #F5FEE0; border: 1px solid #D4F097; }
-  .compare-header { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
-  .compare-bad .compare-header { color: #C03030; }
-  .compare-good .compare-header { color: #4A8000; }
-  .compare-card p { color: #444; margin-bottom: 8px; }
-  .compare-card p:last-child { margin-bottom: 0; }
-  .steps-list { list-style: none; counter-reset: step; display: grid; gap: 0; }
-  .steps-list li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; }
-  .steps-list li:last-child { border-bottom: none; }
-  .steps-list li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink-3); padding-top: 2px; }
-  .step-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
-  .step-desc { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
-  .callout-warn { background: #FFFBEB; border: 1px solid #F0D080; border-left: 3px solid #E0A000; border-radius: var(--radius-md); padding: 16px 20px; font-size: 14px; color: #5A4500; margin-bottom: 16px; line-height: 1.6; }
-  .callout-warn strong { color: #3A2E00; }
-  .secrets-grid { display: grid; gap: 12px; }
-  .secret-item { display: grid; grid-template-columns: 36px 1fr; gap: 14px; padding: 16px 20px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-md); align-items: start; }
-  .secret-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent-ink); background: var(--accent); border-radius: 8px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-  .secret-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-  .secret-desc { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
-  .checklist-group { margin-bottom: 24px; }
-  .checklist-group-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
-  .checklist-items { list-style: none; display: grid; gap: 8px; }
-  .checklist-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); cursor: pointer; transition: background .12s; }
-  .checklist-item:hover { background: var(--bg-soft); }
-  .checklist-item.checked { background: #F5FEE0; border-color: #C8F090; }
-  .check-box { flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--ink-3); margin-top: 1px; position: relative; transition: background .12s, border-color .12s; }
-  .checklist-item.checked .check-box { background: var(--accent); border-color: var(--accent); }
-  .checklist-item.checked .check-box::after { content: ''; position: absolute; left: 5px; top: 1px; width: 6px; height: 10px; border-right: 2px solid var(--accent-ink); border-bottom: 2px solid var(--accent-ink); transform: rotate(45deg); }
-  .check-text { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--ink); }
-  .checklist-item.checked .check-text { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--ink-3); }
-  .checklist-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-  .progress-bar-wrap { flex: 1; height: 6px; background: var(--bg-muted); border-radius: var(--radius-pill); overflow: hidden; }
-  .progress-bar-fill { height: 100%; background: var(--accent); border-radius: var(--radius-pill); transition: width .3s ease; width: 0%; }
-  .progress-label { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
-  .task-dark { background: var(--ink); color: #fff; border-radius: var(--radius-lg); padding: 32px; margin-top: 24px; }
-  .task-dark h3 { font-family: var(--font-display); font-weight: 500; font-size: 22px; margin-bottom: 16px; letter-spacing: -0.01em; }
-  .task-dark p { color: #CCC; font-size: 15px; line-height: 1.65; margin-bottom: 12px; }
-  .task-dark p:last-of-type { margin-bottom: 20px; }
-  .task-steps { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; }
-  .task-steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #CCC; line-height: 1.55; }
-  .task-step-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 600; flex-shrink: 0; padding-top: 2px; }
-  .btn-accent { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; background: var(--accent); color: var(--accent-ink); font-family: var(--font-body); font-weight: 700; font-size: 14px; border-radius: var(--radius-pill); border: none; cursor: pointer; text-decoration: none; transition: background .15s; }
-  .btn-accent:hover { background: var(--accent-strong); }
-  .hl { background: var(--accent); color: var(--accent-ink); padding: 1px 7px; border-radius: 5px; font-weight: 600; }
-  .hl-line { display: inline; background-image: linear-gradient(transparent 55%, var(--accent) 55%, var(--accent) 92%, transparent 92%); padding: 0 2px; font-weight: 600; }
-  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-  .stat-card { padding: 18px 20px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); }
-  .stat-num { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--ink); }
-  .stat-label { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
-  .glossary { display: grid; gap: 10px; }
-  .glossary-item { padding: 16px 20px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-md); }
-  .glossary-term { font-weight: 700; font-size: 15px; margin-bottom: 6px; color: var(--ink); }
-  .glossary-def { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
-  .divider { display: flex; align-items: center; gap: 14px; margin: 24px 0; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-  .questions-grid { display: grid; gap: 12px; margin-bottom: 16px; }
-  .question-card { padding: 18px 22px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); }
-  .question-num { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.06em; margin-bottom: 6px; }
-  .question-text { font-weight: 700; font-size: 16px; margin-bottom: 8px; color: var(--ink); }
-  .question-hint { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
-  .bio-template { background: var(--ink); color: #fff; border-radius: var(--radius-md); padding: 24px; margin-bottom: 16px; font-family: var(--font-body); }
-  .bio-template-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A8E94; margin-bottom: 14px; }
-  .bio-line { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: baseline; }
-  .bio-line:last-child { border-bottom: none; }
-  .bio-line-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; }
-  .bio-line-text { font-size: 14px; color: #fff; line-height: 1.55; }
-  .bio-line-text em { color: #8A8E94; font-style: normal; }
-  .section-alt .card,
-  .section-alt .stat-card,
-  .section-alt .question-card { background: var(--bg); }
-  .section-alt .secret-item { background: var(--bg); }
-  .section-alt .glossary-item { background: var(--bg); }
-  .section-alt .checklist-item { background: var(--bg); }
-  @media (max-width: 640px) {
-    .hero { padding: 36px 20px 32px; }
-    .page-wrap { padding: 0 20px 80px; }
-    .nav-bar { padding: 0 20px; }
-    .compare-grid { grid-template-columns: 1fr; }
-    .stats-grid { grid-template-columns: 1fr; }
-    .title-block { grid-template-columns: 1fr; gap: 12px; }
-    .stamp { margin-top: 0; }
-    .formula-steps { flex-direction: column; align-items: flex-start; }
-    .bio-line { grid-template-columns: 1fr; gap: 4px; }
-  }
-</style>
-</head>
-<body>
 
-<header class="hero">
-  <div class="hero-inner">
-    <span class="eyebrow">Fitstars · Блогер с нуля</span>
-    <div class="title-block">
-      <span class="stamp">Модуль 1 / Урок 5</span>
-      <span class="title-text">Профиль который цепляет: настройка за один вечер</span>
-    </div>
-    <p class="hero-lead">Решение «подписаться или нет» принимается за три секунды — на фото, нике и первой строке описания. Разбираем, как через эти три элемента ответить на главный вопрос читателя — «зачем мне тебя читать?». По итогу — настройка профиля за один вечер.</p>
-    <div class="meta-chips">
-      <span class="chip"><span class="chip-dot accent"></span>Анастасия Дробот, спикер курса, блогер</span>
-      <span class="chip"><span class="chip-dot"></span>Правило 3 секунд</span>
-      <span class="chip"><span class="chip-dot"></span>4 строки описания</span>
-      <span class="chip"><span class="chip-dot"></span>Закреплённый пост</span>
-    </div>
-  </div>
-</header>
 
-<nav class="nav-bar">
-  <div class="nav-inner">
-    <button class="nav-btn active" onclick="navTo('intro')"><span class="nav-num">1</span> 3 секунды</button>
-    <button class="nav-btn" onclick="navTo('photo')"><span class="nav-num">2</span> Фото</button>
-    <button class="nav-btn" onclick="navTo('nick')"><span class="nav-num">3</span> Ник и имя</button>
-    <button class="nav-btn" onclick="navTo('bio')"><span class="nav-num">4</span> Описание</button>
-    <button class="nav-btn" onclick="navTo('checklist')"><span class="nav-num">5</span> Чек-лист</button>
-    <button class="nav-btn" onclick="navTo('glossary')"><span class="nav-num">6</span> Глоссарий</button>
-  </div>
-</nav>
+body{font: 18px/1.68 var(--font-body);color:var(--ink);overflow-wrap:anywhere}
+.wrap{max-width:880px;margin:auto}
+section,header,footer{padding:clamp(36px,5vw,68px) max(5vw,20px)}
+header,#task{background:var(--ink);color:white}
+header{background:radial-gradient(ellipse at 92% -55%,#47572a,transparent 63%),#171917}
+.label{display:block;font:600 13px/1.6 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+header .label,#task .label{color:var(--accent)}
+h1,h2{font:600 clamp(24px,3.5vw,36px)/1.29 var(--font-display);letter-spacing:-.035em;text-wrap:balance;margin-bottom:24px}
+h1 span{color:var(--accent);white-space:nowrap}
+h3,summary{font:700 21px/1.4 var(--font-body);text-wrap:pretty}
+p{margin:12px 0}p:last-child{margin-bottom:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover{ text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #5078d1;outline-offset:3px}
+nav{padding:12px;border-bottom:1px solid var(--line);background:white}
+nav .wrap{display:flex;flex-wrap:wrap;gap:2px;justify-content:space-between}
+nav a,.btn{padding:9px 8px;display:inline-block;text-decoration:none;font-weight:700;border-radius:var(--radius-sm)}
+nav a{font-size:17px}nav a:hover,.btn,nav a:last-child{color:var(--ink);background:var(--accent)}
+.btn{margin-top:20px;padding:12px 18px}
+.section-alt,footer{background:var(--bg-soft)}
+.section-title-hl{background:linear-gradient(transparent 76%,var(--accent) 76%,var(--accent) 95%,transparent 95%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{padding:20px;background:var(--bg-soft);border-radius:var(--radius-md);margin-top:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+article{background:white;border:1px solid var(--line);border-radius:var(--radius-md);padding:22px}
+article p+p,.row,details,label{border-top:1px solid #daddde;padding-top:16px}
+.row,details{padding:20px 0}
+.num{display:inline-block;margin-right:12px;font:500 15px/2 var(--font-mono);background:var(--accent);color:var(--ink);border-radius:9px;padding:1px 9px;vertical-align:2px}
+summary,label{cursor:pointer}
+label{display:flex;align-items:flex-start;gap:14px;padding:15px 0}
+input[type=checkbox]{flex:none;width:23px;height:23px;accent-color:#456209;margin-top:4px}
+progress{display:block;width:100%;height:12px;accent-color:#597715;margin:12px 0 24px}
+dt{font-weight:700;margin-top:18px}dd{margin-top:4px}
+#task h3{margin-top:24px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}body{font-size:17px}nav .wrap{justify-content:flex-start}nav a{padding:8px}article,.note{padding:17px}h3,summary{font-size:20px}}
+@media print{body{font-size:12pt}header,section,footer{padding:16pt 0}nav,.btn{display:none}article,.row,details,label,.note{break-inside:avoid}*{color:black!important;background:white!important}}
+.next{background:#f0f2f4;border-radius:12px;padding:14px 18px;margin-top:16px}.section-alt .next{background:white}#summary{padding-bottom:42px}
 
-<div class="page-wrap">
-
-  <!-- 1: ЗАЧЕМ -->
-  <section class="section" id="intro">
-    <div class="section-label"><span class="section-num">01</span>Главный вопрос</div>
-    <h2 class="section-title"><span class="section-title-hl">Решение принимается за 3 секунды — и не про вас, а про себя</span></h2>
-    <hr class="section-hr">
-
-    <div class="key-point">
-      <div class="key-point-label">Главное</div>
-      <p>За 3 секунды человек видит ваше фото, ник и первую строку описания. И в эти 3 секунды он думает не «кто это», а «<span class="hl-line">а мне это зачем?</span>». Не о ваших регалиях — о том, что он получит, если подпишется.</p>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-num">3 сек</div>
-        <div class="stat-label">время принятия решения о подписке</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">3 элемента</div>
-        <div class="stat-label">фото · ник · первая строка</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">1 вечер</div>
-        <div class="stat-label">времени на полную настройку</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Главный сдвиг</div>
-      <h3>Не «кто я» — а «зачем меня читать»</h3>
-      <p>Большинство профилей заполняются по схеме «кто я, что я делаю, где училась, сколько лет в профессии». И это всё про себя. Работает плохо — потому что читатель эгоист в хорошем смысле: он приходит в соцсети за собой, а не за вами. Хочет узнать себя в тексте, найти ответ на свой вопрос, получить эмоцию или вдохновение.</p>
-      <p style="margin-top: 8px;">Правило работает на любой платформе. ВКонтакте, MAX, Telegram, TikTok — везде один и тот же человек с одним и тем же вопросом: <span class="hl-line">«зачем мне тебя читать?»</span>.</p>
-    </div>
-
-    <div class="formula">
-      <div class="formula-label">Формула профиля</div>
-      <div class="formula-steps">
-        <span class="formula-step">Фото лица</span>
-        <span class="formula-arrow">+</span>
-        <span class="formula-step">Понятный ник</span>
-        <span class="formula-arrow">+</span>
-        <span class="formula-step">Описание про читателя</span>
-        <span class="formula-arrow">=</span>
-        <span class="formula-step" style="background: rgba(196,245,66,0.2); color: var(--accent);">Подписка</span>
-      </div>
-    </div>
-
-    <div class="divider">Сравнение в чистом виде</div>
-
-    <div class="compare-grid">
-      <div class="compare-card compare-bad">
-        <div class="compare-header">Про себя</div>
-        <p><strong>«Нутрициолог, 10 лет опыта, автор курса»</strong></p>
-        <p>Человеку непонятно, что он получит. Регалии говорят про вас, но не отвечают на главный вопрос — «и что с того?».</p>
-      </div>
-      <div class="compare-card compare-good">
-        <div class="compare-header">Про читателя</div>
-        <p><strong>«Помогаю мамам в декрете питаться нормально, без готовки на 3 часа»</strong></p>
-        <p>Читатель сразу видит себя в тексте. Понимает, кому это адресовано и что он получит. Это цепляет сильнее любых регалий.</p>
-      </div>
-    </div>
-
-    <div class="callout-warn">
-      <strong>Пример автора курса.</strong> В шапке профиля Анастасии стоит: «Не идеальный учитель истории, честно о работе в школе». Без слова «эксперт» — про жизненный опыт. Подписчику ясно: будет реальность со всеми её трудностями, но без перебора. Блог о работе в школе и любви к ней.
-    </div>
-  </section>
-
-  <!-- 2: ФОТО -->
-  <section class="section" id="photo">
-    <div class="section-label"><span class="section-num">02</span>Фото профиля</div>
-    <h2 class="section-title"><span class="section-title-hl">Фото — первое, что видят. Доверие решается до первого слова</span></h2>
-    <hr class="section-hr">
-
-    <div class="key-point" style="margin-bottom: 24px;">
-      <div class="key-point-label">Принцип</div>
-      <p>Лицо должно быть хорошо видно. Не силуэт, не спина, не пейзаж, не цветок, не котик. Лицо, взгляд в камеру или слегка в сторону — этого достаточно для доверия.</p>
-    </div>
-
-    <div class="secrets-grid">
-      <div class="secret-item">
-        <div class="secret-num">01</div>
-        <div>
-          <div class="secret-title">Лицо хорошо видно</div>
-          <div class="secret-desc">Портретная зона до плеч, глаза в камеру или чуть в сторону. Не нужно студии — достаточно света из окна, нейтрального или аккуратного фона и чистой одежды. Смартфон точно справится.</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">02</div>
-        <div>
-          <div class="secret-title">Одно фото на всех платформах</div>
-          <div class="secret-desc">Последовательность работает на узнаваемость. Человек увидел вас во ВКонтакте, перешёл в Telegram — и сразу понял, что попал куда надо, по аватарке. Один и тот же портрет везде — это ваш визуальный маркер.</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">03</div>
-        <div>
-          <div class="secret-title">Не меняйте часто</div>
-          <div class="secret-desc">Часто меняющееся фото сбивает узнавание — людям труднее найти и идентифицировать вас в ленте. Хороший снимок ставится один раз и стоит долго.</div>
-        </div>
-      </div>
-      <div class="secret-item">
-        <div class="secret-num">04</div>
-        <div>
-          <div class="secret-title">Маленький визуальный якорь</div>
-          <div class="secret-desc">Опционально, но сильно работает. У автора курса на фото добавлена жёлтая обводка по контуру головы и плеч — её сразу видно в общей ленте по этому цвету. Маленькая деталь, которая делает вас узнаваемой среди тысяч аватарок.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="divider">Что выбрать</div>
-
-    <div class="compare-grid">
-      <div class="compare-card compare-bad">
-        <div class="compare-header">Не работает</div>
-        <p>Силуэт, фото со спины, пейзаж, букет, домашнее животное, абстрактная картинка, групповое фото, расплывчатый кадр.</p>
-      </div>
-      <div class="compare-card compare-good">
-        <div class="compare-header">Работает</div>
-        <p>Портрет до плеч, лицо в кадре, свет из окна, нейтральный фон, чистая одежда. Желательно — одно и то же на всех платформах.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3: НИК -->
-  <section class="section section-alt" id="nick">
-    <div class="section-label"><span class="section-num">03</span>Ник и имя</div>
-    <h2 class="section-title"><span class="section-title-hl">Ник — это имя и адрес. Запоминаемый, без лишних цифр</span></h2>
-    <hr class="section-hr">
-
-    <div class="key-point" style="margin-bottom: 24px;">
-      <div class="key-point-label">Принцип</div>
-      <p>Ник — это адрес, по которому вас находят. Чем чище и осмысленнее, тем лучше. «Masha.blog.2019» — путаница; «Masha.blog» или «Masha.fit» — понятно с первого взгляда.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Ник</div>
-      <h3>Без лишних цифр и символов</h3>
-      <p>Дату рождения, год регистрации, нижние подчёркивания и точки, не несущие смысла, — убираем. Ник должен <span class="hl-line">читаться вслух за секунду</span> и не вызывать вопросов. Если читаете другу по телефону — он должен записать без переспрашивания.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Имя профиля</div>
-      <h3>Имя + ключевое слово</h3>
-      <p>Это поле, по которому вас находят в поиске. Не просто «Маша», а, например, «Маша / здоровье и питание» или «Маша Иванова · фитнес». Ключевое слово — мост между поисковым запросом и вашим аккаунтом.</p>
-    </div>
-
-    <div class="callout-warn">
-      <strong>Согласованность имён.</strong> Старайтесь, чтобы ники на разных платформах совпадали или были похожими. Это упрощает поиск и формирует единый образ. Хороший ник — короткий, считывается с первого взгляда и сразу намекает на тему блога.
-    </div>
-
-    <div class="divider">До и после</div>
-
-    <div class="compare-grid">
-      <div class="compare-card compare-bad">
-        <div class="compare-header">Не работает</div>
-        <p><strong>masha_blog_2019_official</strong></p>
-        <p>Цифры, нижние подчёркивания, «official» без причины. Сложно произнести, ещё сложнее запомнить. Поисковая ценность — нулевая.</p>
-      </div>
-      <div class="compare-card compare-good">
-        <div class="compare-header">Работает</div>
-        <p><strong>masha.fit · «Маша / здоровье и питание»</strong></p>
-        <p>Ник читается одной фразой. Имя профиля содержит ключевое слово — вас найдут по запросу о здоровье. Один и тот же образ на всех платформах.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4: ОПИСАНИЕ -->
-  <section class="section" id="bio">
-    <div class="section-label"><span class="section-num">04</span>Описание профиля</div>
-    <h2 class="section-title"><span class="section-title-hl">3–5 строк, и каждая работает на «зачем меня читать»</span></h2>
-    <hr class="section-hr">
-
-    <div class="key-point" style="margin-bottom: 24px;">
-      <div class="key-point-label">Принцип</div>
-      <p>В описании от 3 до 5 строк, и у каждой одна задача — отвечать на главный вопрос читателя. Ниже — рабочая структура из 4 строк, от которой можно отступать, но если не знаете, с чего начать, — начинайте именно с неё.</p>
-    </div>
-
-    <div class="bio-template">
-      <div class="bio-template-label">Формат описания · 4 строки</div>
-      <div class="bio-line">
-        <span class="bio-line-num">Строка 01</span>
-        <span class="bio-line-text">Кто вы — через пользу для читателя, не через регалии. <em>Не «нутрициолог с дипломом», а «помогаю найти питание, которое работает для вас».</em></span>
-      </div>
-      <div class="bio-line">
-        <span class="bio-line-num">Строка 02</span>
-        <span class="bio-line-text">Что конкретно получит подписчик. <em>«Рецепты без глютена», «честно о похудении», «короткие рутины тренировок».</em></span>
-      </div>
-      <div class="bio-line">
-        <span class="bio-line-num">Строка 03</span>
-        <span class="bio-line-text">Один живой факт о вас — конкретный и человеческий. <em>«Пробежала первый марафон в 42», «похудела на 18 кг и не вернула».</em></span>
-      </div>
-      <div class="bio-line">
-        <span class="bio-line-num">Строка 04</span>
-        <span class="bio-line-text">Призыв к действию. <em>«Начни с закреплённого поста», «выкладываю каждый вторник — подпишись».</em></span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-label">Готовый пример</div>
-      <h3>Как это выглядит в собранном виде</h3>
-      <p>«Помогаю мамам в декрете найти время на спорт. Без чувства вины и без часовых тренировок. Сама прошла этот путь с двумя детьми. Первый шаг в закреплённом посте».</p>
-      <p style="margin-top: 8px;">Четыре строки — и читатель за 3 секунды понял: <span class="hl-line">это про меня, мне это нужно, я подписываюсь</span>.</p>
-    </div>
-
-    <div class="divider">Закреплённый пост</div>
-
-    <div class="card">
-      <div class="card-label">Закреп — ваша входная дверь</div>
-      <h3>За минуту читатель решает, оставаться ли</h3>
-      <p>Закреплённый пост — это расширение описания. Структура простая: кто я, о чём блог, чем могу быть полезен. Пишите без пафоса — отлично работают самоирония и юмор. Сам приветственный пост будем писать с вами на следующей неделе — он станет вашим первым настоящим публичным текстом.</p>
-    </div>
-
-    <div class="callout-warn">
-      <strong>Если результатов пока нет.</strong> Пишите не о результатах, а о пути. Например: «я начинаю этот путь прямо сейчас». Люди подписываются не только на финал — чаще на дорогу, потому что сами в начале своего пути. Ответ на «зачем меня читать» может быть и таким простым: «чтобы не чувствовать себя одиноко в этом вопросе».
-    </div>
-
-    <div class="divider">Три вещи из урока</div>
-
-    <ul class="steps-list">
-      <li>
-        <div>
-          <div class="step-title">Главный вопрос профиля — не «кто я», а «зачем меня читать»</div>
-          <div class="step-desc">Стройте каждый элемент — фото, ник, описание — вокруг ответа на этот вопрос. На любой платформе читатель эгоист в хорошем смысле: пришёл за собой, а не за вашими регалиями.</div>
-        </div>
-      </li>
-      <li>
-        <div>
-          <div class="step-title">Фото, ник и описание работают в связке</div>
-          <div class="step-desc">Они создают первое впечатление за 3 секунды. Лицо хорошо видно, ник запоминается, описание говорит про читателя. Если хотя бы один элемент проседает — связка ломается.</div>
-        </div>
-      </li>
-      <li>
-        <div>
-          <div class="step-title">Закреплённый пост — входная дверь</div>
-          <div class="step-desc">За минуту он подтверждает или опровергает первое впечатление от шапки. Пишем его на следующей неделе — поэтому место в профиле подготовьте уже сегодня.</div>
-        </div>
-      </li>
-    </ul>
-  </section>
-
-  <!-- 5: ЧЕКЛИСТ -->
-  <section class="section section-alt" id="checklist">
-    <div class="section-label"><span class="section-num">05</span>Чек-лист</div>
-    <h2 class="section-title"><span class="section-title-hl">Чек-лист: профиль за один вечер</span></h2>
-    <hr class="section-hr">
-
-    <div class="checklist-progress">
-      <div class="progress-bar-wrap">
-        <div class="progress-bar-fill" id="progress-fill"></div>
-      </div>
-      <span class="progress-label" id="progress-label">0 / 12</span>
-    </div>
-
-    <div class="checklist-group">
-      <div class="checklist-group-title">Фото</div>
-      <ul class="checklist-items">
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">На аватарке хорошо видно лицо, взгляд в камеру или слегка в сторону</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Снято при свете из окна, фон нейтральный, одежда чистая</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">То же фото стоит на всех моих платформах (узнаваемость)</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="checklist-group">
-      <div class="checklist-group-title">Ник и имя</div>
-      <ul class="checklist-items">
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">В нике нет лишних цифр и символов — он читается одной фразой</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">В имени профиля есть ключевое слово (не просто «Маша», а «Маша / тема»)</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Ник на всех моих платформах одинаковый или похожий</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="checklist-group">
-      <div class="checklist-group-title">Описание</div>
-      <ul class="checklist-items">
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Первая строка — про пользу для читателя, не про мои регалии</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Вторая строка говорит, что конкретно получит подписчик</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Третья строка — один живой факт обо мне, конкретный и человеческий</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">В конце есть призыв к действию (например, «начни с закрепа»)</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="checklist-group">
-      <div class="checklist-group-title">Связки</div>
-      <ul class="checklist-items">
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">В профиле стоит ссылка минимум на одну другую мою площадку</span>
-        </li>
-        <li class="checklist-item" onclick="toggleCheck(this)">
-          <div class="check-box"></div>
-          <span class="check-text">Я готов(а) написать закреплённый пост на следующей неделе</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 6: ГЛОССАРИЙ -->
-  <section class="section section-alt" id="glossary">
-    <div class="section-label"><span class="section-num">06</span>Глоссарий</div>
-    <h2 class="section-title"><span class="section-title-hl">Глоссарий урока</span></h2>
-    <hr class="section-hr">
-
-    <div class="glossary">
-      <div class="glossary-item">
-        <div class="glossary-term">Правило 3 секунд</div>
-        <div class="glossary-def">Условный лимит, за который пользователь принимает решение подписываться или нет, увидев фото, ник и первую строку описания. Профиль должен дать ответ на главный вопрос ровно за это время.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Главный вопрос профиля</div>
-        <div class="glossary-def">«Зачем мне тебя читать?» Этот вопрос задаёт каждый зашедший пользователь. Профиль строится не вокруг «кто я», а вокруг ответа на этот вопрос — пользы и эмоции, которую получит читатель.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Описание про читателя</div>
-        <div class="glossary-def">Шапка профиля, в которой каждая строка работает не на самопрезентацию автора, а на пользу подписчика: что он узнает, что получит, какую проблему закроет. Сильнее любых регалий.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Имя профиля</div>
-        <div class="glossary-def">Поле над описанием, по которому вас находят в поиске. Должно содержать имя плюс ключевое слово темы — например, «Маша / здоровье и питание». Главный SEO-инструмент личного блога.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Ключевое слово</div>
-        <div class="glossary-def">Слово или короткая фраза, по которым ваша целевая аудитория ищет контент: «фитнес», «здоровое питание», «школа», «карьера». Включается в имя профиля, чтобы алгоритмы показывали вас по релевантным запросам.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Визуальный якорь</div>
-        <div class="glossary-def">Маленький постоянный элемент аватарки, по которому вас узнают в общей ленте: цветная обводка, контрастный фон, одинаковый кадр. Усиливает узнаваемость в потоке однотипных фото.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Закреплённый пост</div>
-        <div class="glossary-def">Пост, прикреплённый наверху профиля. Работает как «входная дверь»: за минуту даёт читателю развёрнутый ответ на «кто я и зачем меня читать». Структура простая — кто я, о чём блог, чем полезен.</div>
-      </div>
-      <div class="glossary-item">
-        <div class="glossary-term">Контент о пути</div>
-        <div class="glossary-def">Контент, который рассказывает не о результате, а о процессе: «я начинаю», «я в середине», «у меня пока ничего не получилось, но я пробую». Работает, потому что подписчик чаще сам в начале пути и хочет наблюдать за похожим движением.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ЗАДАНИЕ -->
-  <section class="section section-alt" id="task">
-    <div class="task-dark">
-      <h3>Домашнее задание</h3>
-      <p>Открываете свой профиль на выбранной платформе и за один вечер делаете 4 вещи. Никакой публикации сегодня — только настройка.</p>
-      <ul class="task-steps">
-        <li>
-          <span class="task-step-num">01</span>
-          <span><strong style="color:#fff;">Поставьте фото лица</strong>, соответствующее требованиям из урока: лицо хорошо видно, свет из окна, нейтральный фон.</span>
-        </li>
-        <li>
-          <span class="task-step-num">02</span>
-          <span><strong style="color:#fff;">Проверьте ник</strong>: уберите лишние цифры и символы. Имя профиля — имя плюс ключевое слово темы.</span>
-        </li>
-        <li>
-          <span class="task-step-num">03</span>
-          <span><strong style="color:#fff;">Напишите описание по схеме урока</strong>: 4 строки — кто вы (через пользу), что получит подписчик, один живой факт, призыв к действию.</span>
-        </li>
-        <li>
-          <span class="task-step-num">04</span>
-          <span><strong style="color:#fff;">Поставьте ссылку</strong> хотя бы на один свой другой профиль — это начало мультиплатформенной связки.</span>
-        </li>
-      </ul>
-      <a class="btn-accent" onclick="navTo('checklist')" style="cursor:pointer;">
-        Открыть чек-лист ↑
-      </a>
-    </div>
-  </section>
-
+h1 span{white-space:normal}
+section,article,.jump{scroll-margin-top:18px}
+h3{margin-top:22px}article h3,.note h3{margin-top:0}
+nav .wrap{justify-content:center;column-gap:8px}
+nav a{font-size:16px}
+.grid>*{min-width:0}
+.section-alt .note{background:white}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.pick{cursor:pointer;max-width:100%}
+button{border:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.actions>*{margin:0}
+.btn{font-weight:700;line-height:1.4}
+.btn:hover{background:#b8e83d}
+.alt{background:white;box-shadow:inset 0 0 0 1px #aab1ac}
+label:not(.check){display:block;padding:0;border:0;font-weight:700;margin:14px 0 6px}
+input:not([type=checkbox]),textarea,select{background:white;width:100%;border:1px solid #808680;padding:11px 13px;border-radius:10px;min-width:0;display:block;color:var(--ink);line-height:1.45}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#636965;opacity:1}
+input[type=file]{font-size:16px}
+input::file-selector-button{font:inherit;background:var(--accent);border:0;padding:9px;border-radius:8px;cursor:pointer;margin-right:8px;color:var(--ink)}
+figure{margin:0;text-align:center}
+.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;margin-top:22px}
+.gallery figure{padding:14px 0}
+.gallery figcaption{margin-top:12px;line-height:1.4}
+.face{display:block;width:var(--d,92px);max-width:100%;aspect-ratio:1;flex:none;border-radius:50%;overflow:hidden;background:#edf1f2;object-fit:cover}
+.face svg,.face img{display:block;width:100%;height:100%;object-fit:cover}
+.gallery .face{--d:112px;margin:auto}
+.mobile{border:6px solid #212521;border-radius:32px;background:white;padding:16px 19px 24px;color:#191b19;box-shadow:0 10px 22px #1719170d;align-self:start;min-width:0;line-height:1.47}
+.mobile:before{content:"";display:block;background:#212521;width:60px;height:6px;border-radius:99px;margin:0 auto 22px}
+.mobile .line{display:flex;gap:13px;align-items:center}
+.mobile .line div{min-width:0}
+.mobile .line b{display:block}
+.mobile .face{--d:74px}
+.mobile .bio{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:20px}
+.mobile .mark{background:#eff1ef;display:block;margin-top:20px;padding:9px;text-align:center;border-radius:10px;font-weight:700}
+.good .mark{background:var(--accent)}
+.mobile .label{margin-bottom:14px}
+.gallery+.note{margin-top:8px}
+#sample{background:#f1f9de;border-block:1px solid #d4e2b3}
+.previewPhoto{display:flex;align-items:center;gap:18px;padding:18px 0}
+.previewPhoto+.previewPhoto{border-top:1px solid #dadfda}
+.previewPhoto b{display:block}
+.previewPhoto div{min-width:0}
+.primaryPhoto{--d:180px;margin:0 auto 12px}
+.secondPhoto{--d:56px}
+.commentPhoto{--d:34px}
+#builder{border-top:6px solid var(--accent)}
+#builder .grid{grid-template-columns:1.2fr 1fr;gap:28px}
+#builder .sticky{position:sticky;top:18px;align-self:start}
+#builder h3:first-child{margin-top:0}
+#builder .note{background:#eff8da;margin-top:16px}
+#builder .note p{border:none;padding:0}
+#builder article p+p{border:0;padding:0}
+#builder .actions{margin:18px 0}
+#builder input:focus,#builder textarea:focus,select:focus{outline:3px solid #9bc822;outline-offset:2px}
+#platformHelp a{font-weight:700}
+[role=status]:empty,.hideEmpty:empty{display:none}
+[role=status]:not(:empty){padding:12px 14px;border-radius:10px;background:#f1f7df;color:#20241d;margin-top:14px}
+#task a{color:var(--accent)}
+#task .btn{color:var(--ink)}
+#task .check{border-color:#484d47}
+#task input[type=checkbox]{accent-color:var(--accent)}
+#final .actions{margin-bottom:24px}
+#final input{max-width:100%}
+#final .btn{color:var(--ink)}
+#final .check{margin-top:20px}
+[hidden]{display:none!important}
+#manual{padding:22px;border-radius:16px;width:min(560px,92vw);margin:auto;border:none}
+#manual::backdrop{background:#101010b3}
+#manual h3{margin:0}
+#manual textarea{margin-top:14px}
+@media(max-width:750px){
+nav .wrap{justify-content:flex-start;column-gap:0}
+.grid,#builder .grid{grid-template-columns:1fr;gap:18px}
+#builder .sticky{position:static}
+.gallery{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.gallery figure{grid-column:span 2}
+.gallery figure:nth-child(n+4){grid-column:span 3}
+.gallery .face{--d:90px}
+.gallery figcaption{font-size:16px}
+.mobile{padding:14px 15px 22px;width:min(100%,420px);margin:auto}
+.mobile .face{--d:62px}
+.actions>*{width:100%;text-align:center}
+.actions a:not(.btn){text-align:left}
+.btn{padding:12px}
+input[type=file]{font-size:15px}
+article{padding:16px}
+}
+@media print{button,.actions,nav,input[type=file]{display:none}#builder .sticky{position:static}}
+/* Списки и словари модуля 1 */
+main dl{margin:20px 0;display:block}
+main dl dt{position:relative;padding:18px 0 0 27px;margin:0;font-weight:800;line-height:1.35;break-after:avoid;overflow-wrap:anywhere}
+main dl dt::before,main ul>li::before{content:"";position:absolute;left:2px;top:calc(18px + .675em - 6px);width:12px;height:12px;border-radius:50%;background:#d4f659;border:2px solid #252b20;box-sizing:border-box}
+main dl dd{margin:5px 0 0;padding:0 0 18px 27px;line-height:1.55}
+main dl dd+dt{border-top:1px solid #cbd0c8}
+main dl dt:first-child{padding-top:0}
+main dl dt:first-child::before{top:calc(.675em - 6px)}
+main dl dd:last-child{padding-bottom:0}
+main ul,main #answer ul{list-style:none;padding-left:0}
+main ul>li{position:relative;padding-left:27px;margin:12px 0;line-height:1.5}
+main ul>li::before{top:calc(.75em - 6px)}
+@media print{main dl dt::before,main ul>li::before{print-color-adjust:exact}}
+</style></head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<g id="anna">
+<path fill="#352324" d="M18 81Q1 72 15 38Q-2 13 19 5Q34-2 42 13Q85 3 85 51Q84 63 94 77Q71 98 18 81"/>
+<path fill="#69403a" d="M12 27Q7 9 25 10Q14 14 12 27M26 36Q24 16 55 14Q34 21 26 36"/>
+<path fill="#f6ac85" d="M38 56L37 75L15 86L9 116H97L90 85L63 75L62 56"/>
+<path fill="#ce725f" d="M38 62L62 57L62 70Q56 77 38 73"/>
+<path fill="#563b99" d="M-5 116Q-1 83 25 78L36 74Q49 93 64 75L78 79Q98 83 104 116Z"/>
+<path fill="#8662ce" d="M-4 114Q-4 88 23 80L33 114M101 114Q99 88 79 80L68 114"/>
+<g transform="rotate(-6 50 46)">
+<ellipse cx="25" cy="49" rx="6" ry="8" fill="#ec906f"/><ellipse cx="75" cy="49" rx="6" ry="8" fill="#ec906f"/>
+<path fill="#ffbe94" d="M25 36Q25 16 51 17Q76 19 75 42L73 54Q68 72 51 74Q32 72 27 54Z"/>
+<path fill="#352324" d="M23 46Q13 12 51 12Q85 10 78 46Q65 42 59 26Q48 41 23 46"/>
+<path fill="none" stroke="#432923" stroke-width="2.2" stroke-linecap="round" d="M33 44Q37 41 43 43M56 42Q62 39 67 43"/>
+<g fill="#362224"><ellipse cx="39" cy="49" rx="2" ry="2.8"/><ellipse cx="61" cy="48" rx="2" ry="2.8"/></g>
+<path stroke="#d47c61" stroke-width="1.5" fill="none" stroke-linecap="round" d="M49 48L47 55L51 56"/>
+<g fill="#f28b73" opacity=".68"><ellipse cx="35" cy="55" rx="5" ry="3"/><ellipse cx="65" cy="54" rx="5" ry="3"/></g>
+<path fill="#b8453e" d="M41 60Q49 62 59 59Q51 71 41 60"/><path stroke="white" stroke-width="1.7" fill="none" d="M44 61Q50 63 56 60"/>
+<g fill="#ffe180"><circle cx="24" cy="55" r="2"/><circle cx="76" cy="55" r="2"/></g></g></g>
+<g id="room"><path fill="#f2c580" d="M0 0h100v100H0z"/><path fill="#7cabc3" d="M8 0h29v54H8zM41 0h31v54H41z"/><path fill="#ae7051" d="M0 74h100v26H0z"/><path stroke="#226949" stroke-width="6" fill="none" d="M90 74L80 22M86 56L69 40M86 48L99 24M80 66L61 53"/><path fill="#f1ead7" d="M69 60h29L94 79H73z"/><path fill="#ed7043" d="M0 60h30v16H0z"/></g>
+<symbol id="far" viewBox="0 0 100 100"><use href="#room"/><use href="#anna" transform="translate(30 30) scale(.42)"/><path fill="#efcc99" d="M0 77H100V100H0z"/></symbol>
+<symbol id="busy" viewBox="0 0 100 100"><use href="#room"/><path stroke="#e95838" stroke-width="6" d="M0 8L100 94M0 90L80 0"/><use href="#anna" transform="translate(14 15) scale(.72)"/></symbol>
+<symbol id="full" viewBox="0 0 100 100"><rect width="100" height="100" fill="#bedbd4"/><path fill="#93b6a5" d="M0 80h100v20H0z"/><path stroke="#ffc39c" stroke-width="5" stroke-linecap="round" d="M42 35L32 53M58 35L67 53"/><path fill="#342d43" d="M41 47L59 47L65 87H58L50 60L43 87H36Z"/><path fill="white" d="M34 84H43V90H31ZM58 84H65L70 90H58Z"/><path fill="#563b99" d="M41 32H59V50H41Z"/><use href="#anna" transform="translate(37 7) scale(.26)"/></symbol>
+<symbol id="closeup" viewBox="0 0 100 100"><rect width="100" height="100" fill="#c1e4da"/><use href="#anna"/></symbol>
+<symbol id="accent" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffdb55"/><use href="#anna" transform="translate(4 4) scale(.92)"/></symbol>
+</defs></svg>
+<header id="top"><div class="wrap"><div class="label">FitStars · Блогер с нуля · Модуль 1 · Урок 5</div>
+<h1>Профиль, который цепляет<br><span>Настройка за&nbsp;один вечер</span></h1>
+<p>Новый читатель видит фотографию, имя и первые слова описания. Что он поймёт о Вашем блоге? Сегодня Вы посмотрите на свою страницу его глазами и соберёте описание для выбранной площадки.</p>
+<p><b>Анастасия Дробот</b></p></div></header>
+<nav aria-label="Содержание"><div class="wrap"><a href="#intro">До и после</a><a href="#photo">Фото</a><a href="#name">Имя и ник</a><a href="#bio">Описание</a><a href="#platforms">Площадки</a><a href="#builder">Конструктор</a><a href="#faq">Вопросы</a><a href="#test">Проверка</a><a href="#task">Задание</a><a href="#final">Итог</a></div></nav>
+<main><section id="intro"><div class="wrap"><div class="label">01 / Первое впечатление</div>
+<h2><span class="section-title-hl">Зачем мне Вас читать?</span></h2>
+<p>В третьем уроке Вы выбрали тему и представили своего читателя. В четвёртом решили, где вести блог. Откройте свой черновик и страницу на выбранной площадке. Сегодня работаем только с ней.</p>
+<p>Анастасия предлагает ориентир – <strong>посмотрите на профиль 3 секунды</strong>. Сразу ли понятно, для кого этот блог и что здесь можно найти? Это способ проверить первое впечатление. Времени на решение о подписке у каждого человека уходит по-разному.</p>
+<p>Вспомните Анну из прошлых уроков. Она работает, воспитывает двоих детей и возвращается к домашним тренировкам. Для блога Анна выбрала сообщество во ВКонтакте. Посмотрите, как выглядела бы его страница в двух вариантах.</p>
+<div class="grid">
+<div class="mobile"><div class="label">До оформления</div><div class="line"><span class="face "><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#far"/></svg></span><div><b>Анна Иванова</b>anna_1988_mama_2</div></div>
+<div class="bio">Мама двоих детей ♡
+Люблю жизнь и спорт
+Здесь обо всём понемногу
+По вопросам в личку</div><span class="mark">Подписаться</span></div>
+<div class="mobile good"><div class="label">После оформления</div><div class="line"><span class="face "><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg></span><div><b>Анна | Домашние тренировки</b>anna_doma_fit</div></div>
+<div class="bio">Возвращаюсь к тренировкам после перерыва.
+Ищу 15 минут на спорт между работой и детьми.
+Показываю, что получается и что пока нет.
+Присоединяйтесь, если тоже начинаете!</div><span class="mark">Подписаться</span></div>
 </div>
-
+<p><b>Что изменилось?</b> На фотографии стало видно лицо. Короткий адрес легче произнести. Название сразу даёт тему, а в словах про 15 минут среди рабочих и семейных дел другая мама может узнать себя.</p>
+<p>Это учебные макеты. Внешний вид полей в Вашем приложении может отличаться.</p>
+<a class="btn" href="#builder">Собрать свой профиль ↓</a></div></section>
+<section id="photo" class="section-alt"><div class="wrap"><div class="label">02 / Фото профиля</div><h2>Узнают ли Вас в&nbsp;маленьком кружке?</h2>
+<p>На личной странице Анастасия советует использовать портрет до плеч. Свет из окна сбоку, спокойный фон и взгляд в камеру или чуть в сторону – такой кадр можно снять на смартфон.</p>
+<div class="gallery"><figure><span class="face "><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#far"/></svg></span><figcaption>Лицо далеко</figcaption></figure><figure><span class="face "><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#busy"/></svg></span><figcaption>Пёстрый фон</figcaption></figure><figure><span class="face "><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#full"/></svg></span><figcaption>В полный рост</figcaption></figure><figure><span class="face "><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#closeup"/></svg></span><figcaption>Портрет до плеч</figcaption></figure><figure><span class="face "><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg></span><figcaption>Яркая деталь</figcaption></figure></div>
+<p>В полном размере первые 3 снимка могут нравиться Вам больше остальных. Но в комментариях на них трудно разглядеть лицо. Примерьте разные кадры и сравните, какой узнаётся быстрее.</p>
+<p class="note"><strong>Приём Анастасии.</strong> Она добавила жёлтую обводку по контуру волос и плеч. Так её легче заметить в ленте. Если у Вас уже есть другие площадки, похожий портрет поможет читателям узнать Вас при переходе. Слишком частая смена фото может их запутать.</p></div></section>
+<section id="sample"><div class="wrap"><h2>Примерьте свою фотографию</h2>
+<p>Выберите снимок и посмотрите, что останется после круглой обрезки по центру. Можно попробовать другую фотографию столько раз, сколько хочется.</p>
+<div class="grid"><article><label for="picture">Фото с устройства</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" id="picture">
+<p>Фотография остаётся на устройстве. Конспект её никуда не отправляет и не сохраняет после перезагрузки. Выбранный портрет появится и в конструкторе ниже.</p>
+<button id="removePic" class="btn alt" type="button">Вернуть пример Анны</button><p role="status" id="picStatus"></p></article>
+<article><span class="face portrait primaryPhoto"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg></span><div class="previewPhoto"><span class="face portrait secondPhoto"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg></span><div><b class="demoName">Анна</b>Так выглядит фото в ленте</div></div><div class="previewPhoto"><span class="face portrait commentPhoto"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg></span><div><b class="demoName">Анна</b>А так – рядом с комментарием</div></div></article></div>
+</div></section>
+<section id="name"><div class="wrap"><div class="label">03 / Имя и адрес</div>
+<h2><span class="section-title-hl">Что увидит читатель и&nbsp;что он введёт в&nbsp;поиске?</span></h2>
+<p>Попробуйте продиктовать адрес своего блога по телефону. Удастся записать его с первого раза? Сравните <b>anna_1988_mama_2</b> и <b>anna_doma_fit</b>. Во втором варианте легче запомнить связь с темой.</p>
+<dl><dt>Имя автора</dt><dd>Анна Иванова. Так читатель узнаёт, кто ведёт страницу.</dd>
+<dt>Ник</dt><dd>Например, anna_doma_fit. Это уникальное имя пользователя, которое может быть частью ссылки. Свободен ли выбранный ник, покажет площадка.</dd>
+<dt>Название блога</dt><dd>«Анна | Домашние тренировки». Так может называться сообщество или канал. На личной странице тему можно вынести в описание.</dd>
+<dt>Описание</dt><dd>«Возвращаюсь к тренировкам после перерыва». Здесь читатель понимает, что его ждёт.</dd>
+<dt>Ссылка</dt><dd>Полный адрес страницы. Чтобы отправить его, откройте профиль и выберите «Поделиться» → «Скопировать ссылку».</dd></dl>
+<aside class="note"><b>Можно ли оставить точку в нике?</b> В видео Анастасия приводит пример masha.fit. Для Telegram подойдёт вариант masha_fit. В <a href="https://telegram.org/faq#q-what-can-i-use-as-my-username">имени пользователя Telegram</a> допустимы латинские буквы, цифры и нижнее подчёркивание.</aside>
+<p>Если Вы уже ведёте несколько страниц, похожие имена помогут читателям узнать Вас. Перед сменой адреса проверьте, где Вы оставляли старые ссылки. После изменения их может понадобиться заменить.</p></div></section>
+<section class="section-alt" id="bio"><div class="wrap"><div class="label">04 / Описание</div>
+<h2>Что получит человек, если подпишется?</h2>
+<p>Читателю может быть важен быстрый рецепт, взгляд изнутри на знакомую профессию или ощущение, что он не один в начале пути. Анастасия показывает, как меняется первое впечатление от одной фразы.</p>
+<div class="grid"><article><h3>Об опыте автора</h3><p>«Нутрициолог, 10 лет опыта, автор курса».</p><p>Видно, что у автора есть опыт. Какие задачи он помогает решить?</p></article>
+<article><h3>О ситуации читателя</h3><p>«Помогаю мамам в декрете питаться нормально, без готовки на 3 часа».</p><p>Мама, у которой мало времени на готовку, сразу узнаёт свою ситуацию.</p></article></div>
+<p>В своём профиле Анастасия рассказывает, что она учитель истории и честно пишет о работе в школе. Читатель может представить, с кем ему предстоит общаться.</p>
+<h3>Как собрать описание из 4 строк</h3>
+<p>Возьмите схему из урока за основу. Если часть мыслей уместится в одной фразе, объедините их. В узком окне приложения текст может перенестись на большее число строк.</p>
+<div class="row"><b><span class="num">01</span>Кто Вы и для кого пишете</b><p>Помогаю мамам в декрете найти время на спорт.</p></div><div class="row"><b><span class="num">02</span>Что найдёт читатель</b><p>Без чувства вины и без часовых тренировок.</p></div><div class="row"><b><span class="num">03</span>Живой факт о Вас</b><p>Сама прошла этот путь с двумя детьми.</p></div><div class="row"><b><span class="num">04</span>Что можно сделать дальше</b><p>Давайте начинать вместе!</p></div>
+<p class="note"><strong>Пока нет закреплённого поста?</strong> В примере из видео последняя строка ведёт к закреплённой публикации. Здесь мы заменили её приглашением. В модуле 2 на уроке «Первый пост и первые подписчики» Вы подготовите пост-знакомство. Когда он появится в закрепе, можно написать «Начните с закреплённого поста».</p>
+<h3>Как это может звучать в разных блогах</h3>
+<p>Все цифры в примерах условные. Выберите подходящую интонацию и используйте только настоящие факты о себе.</p>
+<div class="grid"><article><h3>Начинающий автор</h3><p>Возвращаюсь к спорту после перерыва. Показываю первые домашние тренировки. Работаю и воспитываю двоих детей. Давайте начинать вместе!</p></article><article><h3>Блог о личном опыте</h3><p>Занимаюсь дома уже 2 года. Рассказываю, как тренировки стали привычкой и что делаю после пропусков.</p></article><article><h3>Экспертный блог</h3><p>Помогаю начинающим заниматься дома. Разбираю технику упражнений и частые ошибки. Я тренер, работаю 7 лет.</p></article><article><h3>Личный блог</h3><p>Жизнь после переезда в новый город. Ищу любимые места, знакомлюсь с людьми, обустраиваю дом. Рассказываю, каково это – начинать сначала.</p></article></div>
+</div></section>
+<section id="platforms"><div class="wrap"><div class="label">05 / Настройки</div>
+<h2><span class="section-title-hl">Где менять данные профиля?</span></h2>
+<p>Выберите площадку из четвёртого урока. Подсказки и подписи полей в конструкторе изменятся. Если интерфейс отличается, найдите редактирование по значку карандаша или в меню своей страницы.</p>
+<label for="platform">Моя площадка</label><select id="platform"><option value="vk">ВКонтакте · личная страница</option><option value="club">ВКонтакте · сообщество</option><option value="max">MAX</option><option value="tg">Telegram</option><option value="zen">Дзен</option><option value="pin">Pinterest</option><option value="insta">Instagram*</option><option value="tt">TikTok</option><option value="ru">RUTUBE</option><option value="yt">YouTube</option></select>
+<div id="platformHelp" class="note" aria-live="polite"><div data-place="vk" data-title="Имя и фамилия" data-handle="Короткий адрес страницы" ><h3>ВКонтакте · личная страница</h3><p>Откройте свой профиль и выберите «Редактировать» или значок карандаша. Проверьте фото и имя. Тему блога можно указать в статусе или в информации о себе. Личное имя оставьте настоящим.</p><p>Короткий адрес страницы ищите в настройках профиля. Проверьте, видна ли нужная ссылка посетителю и какие личные сведения ему доступны.</p><p><a href="https://vk.com/" target="_blank" rel="noopener noreferrer">ВКонтакте ↗</a></p></div><div data-place="club" data-title="Название сообщества" data-handle="Короткий адрес сообщества" hidden><h3>ВКонтакте · сообщество</h3><p>Откройте сообщество → «Управление». В основных настройках проверьте название, короткий адрес и описание. Для фотографии и обложки используйте элементы редактирования на странице сообщества.</p><p>Для внешнего адреса проверьте раздел «Ссылки». Посмотрите на обложку с телефона. Важные слова должны быть видны целиком.</p><p><a href="https://skillbox.ru/media/marketing/kak-oformit-soobshchestvo-vo-vkontakte-bolshoe-rukovodstvo-s-sovetami-spetsialistov-po-smm/" target="_blank" rel="noopener noreferrer">Разбор оформления ВКонтакте ↗</a></p></div><div data-place="max" data-title="Название канала" data-handle="Адрес публичного канала, если есть" hidden><h3>MAX</h3><p>Откройте канал, нажмите на его название, затем на карандаш или шестерёнку. Проверьте аватар, название и описание. Для публичного канала посмотрите адрес в настройках канала.</p><p>Ссылка на Ваш канал нужна, чтобы поделиться им. Если добавляете в описание адрес другого блога, проверьте, что он открывается. Ссылку-приглашение в приватный канал не размещайте публично.</p><p><a href="https://dev.max.ru/docs/channels/manage" target="_blank" rel="noopener noreferrer">Справка MAX ↗</a></p></div><div data-place="tg" data-title="Название канала" data-handle="Публичное имя канала без @" hidden><h3>Telegram</h3><p>В канале нажмите на название → «Изм.» или карандаш. Добавьте фото, название и описание. Адрес публичного канала находится в разделе «Тип канала». Для частного канала публичный ник не нужен.</p><p>Проверьте, узнаются ли название и фото в списке чатов и в ленте каналов «Новости», если она доступна. Ссылку на другой профиль можно указать в описании. Не открывайте частный канал только ради задания.</p><p><a href="https://telegram.org/faq_channels" target="_blank" rel="noopener noreferrer">Справка Telegram ↗</a></p></div><div data-place="zen" data-title="Название канала" data-handle="Адрес канала" hidden><h3>Дзен</h3><p>Перейдите в «Студию» → «Настройки». Проверьте название канала, логотип, описание и адрес. Для авторского блога логотипом может служить портрет.</p><p>В настройках посмотрите раздел «Дополнительно». Если доступны ссылки на другие ресурсы, укажите нужный профиль и откройте канал со стороны читателя.</p><p><a href="https://marquiz.ru/blog/yandex-dzen/" target="_blank" rel="noopener noreferrer">Обзор настроек Дзена ↗</a></p></div><div data-place="pin" data-title="Имя в профиле" data-handle="Имя пользователя" hidden><h3>Pinterest</h3><p>Нажмите на фото и откройте «Изменить профиль» или настройки профиля. Проверьте фотографию, имя, имя пользователя и поле «О себе». В описании уточните, какие идеи найдёт читатель.</p><p>При наличии сайта укажите его в поле «Веб-сайт». Можно оставить поле пустым. Проверьте видимость досок, которые Вы хотите показывать посетителям.</p><p><a href="https://help.pinterest.com/en/article/edit-your-profile" target="_blank" rel="noopener noreferrer">Справка Pinterest ↗</a></p></div><div data-place="insta" data-title="Имя в профиле" data-handle="Имя пользователя" hidden><h3>Instagram*</h3><p>Если у Вас уже есть доступ, откройте профиль в приложении → «Редактировать профиль». Проверьте фото, имя, имя пользователя и биографию.</p><p>В разделе «Ссылки» проверьте возможность добавить внешнюю ссылку. В России доступ к Instagram* ограничен, размещение рекламы запрещено.</p><p><a href="https://postnext.io/ru/learn/how-to-add-a-link-to-your-instagram-bio" target="_blank" rel="noopener noreferrer">Обзор настройки ссылок ↗</a></p></div><div data-place="tt" data-title="Имя в профиле" data-handle="Имя пользователя" hidden><h3>TikTok</h3><p>Откройте «Профиль» → «Изменить профиль». Посмотрите, чем отличаются отображаемое имя и имя пользователя. Проверьте фото и описание.</p><p>Возможность добавить ссылку зависит от региона и типа аккаунта. Если поля нет, пропустите его. Не меняйте тип аккаунта только ради задания. Для российских пользователей часть функций ограничена.</p><p><a href="https://support.tiktok.com/en/using-tiktok/growing-your-audience/switching-to-a-creator-or-business-account" target="_blank" rel="noopener noreferrer">Справка TikTok ↗</a></p></div><div data-place="ru" data-title="Название канала" data-handle="Адрес канала" hidden><h3>RUTUBE</h3><p>В Студии откройте настройки канала. Проверьте название, аватар, описание и обложку. Опишите, какие видео здесь выходят и для кого они будут интересны.</p><p>В описании можно разместить ссылки на свои страницы. Проверьте адрес самого канала через «Поделиться». Если адрес задаёт платформа, оставьте его как есть.</p><p><a href="https://rutube.ru/info/channel/" target="_blank" rel="noopener noreferrer">Справка RUTUBE ↗</a></p></div><div data-place="yt" data-title="Название канала" data-handle="Псевдоним канала" hidden><h3>YouTube</h3><p>На компьютере откройте Творческую студию YouTube → «Настройка канала» → «Профиль». Проверьте фото, баннер, название, псевдоним и описание.</p><p>При необходимости добавьте ссылку в разделе ссылок профиля. Проверьте изменения перед сохранением. В России учитывайте ограничения доступа и размещения рекламы.</p><p><a href="https://support.google.com/youtube/answer/2657964?hl=ru" target="_blank" rel="noopener noreferrer">Справка YouTube ↗</a></p></div></div>
+<p><strong>Ссылка на свой блог</strong> пригодится для сдачи задания. <strong>Ссылка внутри профиля</strong> ведёт читателя на другую Вашу страницу. Это два разных адреса.</p></div></section>
+<section id="builder" class="section-alt"><div class="wrap"><div class="label">06 / Практикум</div>
+<h2>Соберите свой профиль</h2>
+<p>Выбранная площадка – <b id="selected"></b>. <a href="#platforms">Изменить выбор ↑</a></p>
+<p>Ниже Вы работаете с черновиком. После проверки перенесите текст в приложение самостоятельно. Конструктор ничего не публикует.</p>
+<p id="storage" role="status">Текст сохраняется в этом браузере на этом устройстве. Если компьютером пользуются другие люди, после копирования очистите черновик.</p>
+<article><h3>Вспомните ответы из урока 3</h3><p>Если Вы заполняли рабочий лист в этом же браузере на том же сайте, можно перенести тему, читателя, пользу и черновик линии блога. Если ответов нет, напишите всё самостоятельно.</p>
+<button type="button" class="btn" id="import3">Подставить мои ответы из урока 3</button>
+<p role="status" id="importStatus"></p>
+<div id="savedIdeas" hidden><label for="theme">Общая тема</label><textarea data-save id="theme" rows="2"></textarea>
+<label for="line">Линия блога из урока 3</label><textarea id="line" data-save rows="3"></textarea><p>Эти две подсказки остаются в черновике. В описание попадут только строки ниже.</p></div></article>
+<div class="grid"><div>
+<h3>Как Вас найдут</h3>
+<label id="nameLabel" for="displayName">Имя или название</label><input id="displayName" data-save placeholder="Анна Иванова" autocomplete="off">
+<label id="nickLabel" for="nick">Ник или адрес</label><input id="nick" data-save autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="anna_doma_fit">
+<p id="nickTip" role="status"></p>
+<h3>О чём Ваш блог</h3>
+<label for="reader"><span class="num">01</span>Кто Вы и для кого пишете?</label><textarea id="reader" rows="2" data-save placeholder="Я Анна. Пишу для мам, которые возвращаются к спорту."></textarea><label for="help"><span class="num">02</span>Что получит читатель?</label><textarea id="help" rows="2" data-save placeholder="Делюсь идеями коротких тренировок дома."></textarea><label for="fact"><span class="num">03</span>Какой факт о Вас стоит добавить?</label><textarea id="fact" rows="2" data-save placeholder="Воспитываю двоих детей и работаю."></textarea><label for="call"><span class="num">04</span>К чему хотите пригласить читателя?</label><textarea id="call" rows="2" data-save placeholder="Давайте начинать вместе!"></textarea>
+<p>Пишите так, как хотели бы видеть текст в профиле. Любую строку можно пропустить.</p>
+<button class="btn alt" id="combine">Собрать из строк</button>
+<p id="sync" role="status"></p>
+</div>
+<div class="sticky"><div class="mobile good"><div class="label" id="mockPlatform">Предпросмотр</div>
+<div class="line"><span class="face portrait"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#accent"/></svg></span><div><b id="mockName">Ваше имя</b><span id="mockNick"></span></div></div>
+<div class="bio" id="mockText">Здесь появится описание</div><span class="mark">Подписаться</span></div>
+<p id="portraitHint">Для примера показана Анна. <a href="#sample">Выбрать своё фото ↑</a></p>
+<label for="description">Готовое описание</label><textarea id="description" rows="6" data-save placeholder="Соберите описание из строк или напишите его здесь."></textarea>
+<p id="length" aria-live="polite">Символов с пробелами – 0</p>
+<p>Сверьтесь с подсказкой в приложении. У разных полей свои ограничения, а эмодзи могут учитываться по-разному.</p>
+<button class="btn" id="copyBio">Скопировать описание</button>
+<p role="status" id="copyStatus"></p></div></div>
+<p class="note">Пока Вы заполняете строки, описание собирается автоматически. Если поправите готовый текст вручную, изменения сохранятся. Чтобы снова взять текст из строк, нажмите «Собрать из строк».</p>
+</div></section>
+<section id="faq"><div class="wrap"><div class="label">07 / Если появились вопросы</div><h2>Что писать, если я только начинаю?</h2>
+<details><summary>У меня нет экспертности. Что написать?</summary><p>Расскажите, какой вопрос изучаете и что готовы показывать читателям. Например, «Учусь готовить ужины на всю семью за полчаса и делюсь удачными рецептами».</p></details><details><summary>Я ещё не достигла результата.</summary><p>Анастасия предлагает прямо сказать «Я начинаю этот путь прямо сейчас». Добавьте, за чем читатель сможет наблюдать, например как Вы пробуете разные способы находить время для себя.</p></details><details><summary>У меня нет профессиональных фотографий.</summary><p>Попросите близкого человека снять Вас на телефон у окна. Выберите кадр, на котором легко узнать Вас даже в маленьком кружке.</p></details><details><summary>Я пока не готова показывать лицо.</summary><p>Можно подготовить портрет для себя и попробовать его в примерке. Если пока комфортнее оставить иллюстрацию или знак блога, так и сделайте. В задании Анастасия рекомендует портрет. Совет команды курса – вернитесь к портрету, когда будете готовы.</p></details><details><summary>Не получается придумать ник.</summary><p>Соедините имя с темой или добавьте часть фамилии. Попробуйте anna_doma или anna_sport. Свободный вариант и допустимые символы проверьте при редактировании адреса.</p></details><details><summary>У меня нет первого поста.</summary><p>Достаточно простого приглашения «Присоединяйтесь, если Вам это близко». К посту-знакомству вернёмся в модуле 2.</p></details><details><summary>У меня нет второй социальной сети.</summary><p>Можно пропустить ссылку на вторую страницу. В рабочей тетради укажите адрес основного блога. Создавать ещё один блог ради выполнения задания не нужно.</p></details><details><summary>Можно ли поменять описание и название позже?</summary><p>Да, описание можно уточнять по мере развития блога. У площадок бывают ограничения на частоту смены имени и адреса. Перед сохранением прочитайте подсказки приложения и проверьте старые ссылки.</p></details>
+</div></section>
+<section class="section-alt" id="test"><div class="wrap"><div class="label">08 / Первое впечатление</div>
+<h2><span class="section-title-hl">Взгляните на&nbsp;страницу глазами читателя</span></h2>
+<p>Сначала посмотрите на макет в конструкторе. Когда сохраните изменения в приложении, повторите проверку на телефоне. На несколько секунд отложите всё, что Вы уже знаете о блоге. Попробуйте ответить на вопросы по тому, что видно на экране.</p>
+<label class="check"><input type="checkbox"><span>Понятно ли, кто ведёт блог?</span></label><label class="check"><input type="checkbox"><span>О чём здесь будут рассказывать?</span></label><label class="check"><input type="checkbox"><span>Для кого этот блог?</span></label><label class="check"><input type="checkbox"><span>Почему мне может быть интересно остаться?</span></label><label class="check"><input type="checkbox"><span>Хорошо ли видно автора на маленькой фотографии?</span></label><label class="check"><input type="checkbox"><span>Понятно ли, что сделать дальше?</span></label>
+<p>Ставьте отметку, если ответ Вам ясен. Отметки для самопроверки сбросятся при перезагрузке.</p>
+<aside class="note">По желанию покажите страницу знакомому человеку и спросите <strong>«Как ты думаешь, о чём мой блог и кому он может быть интересен?»</strong> Сравните ответ со своим замыслом. Если собеседник не уловил тему, начните с первой строки описания.</aside>
+<details id="glossary"><summary>Короткий словарь</summary><dl>
+<dt>Аватар</dt><dd>Небольшое изображение, по которому узнают автора или канал.</dd><dt>Шапка профиля</dt><dd>Верхняя часть страницы с названием, фотографией и описанием.</dd><dt>Ник</dt><dd>Имя пользователя, часто входящее в адрес профиля.</dd><dt>Закреп</dt><dd>Публикация, которую автор закрепил вверху страницы или канала.</dd></dl></details>
+</div></section>
+<section id="task"><div class="wrap"><div class="label">09 / Домашнее задание</div>
+<h2>Настройте профиль на&nbsp;выбранной площадке</h2>
+<p>Откройте приложение, внесите изменения и сохраните их. Для этого урока публиковать пост не требуется.</p>
+<h3><span class="num">01</span>Поставьте фотографию</h3><p>Для личного блога Анастасия рекомендует портрет с хорошо различимым лицом. Проверьте его в миниатюре.</p>
+<h3><span class="num">02</span>Проверьте ник и имя</h3><p>Уберите лишние цифры и символы, если они мешают запомнить адрес. Убедитесь, что посетителю понятно, как Вас зовут или как называется блог.</p>
+<h3><span class="num">03</span>Добавьте описание</h3><p>Скопируйте текст из <a href="#builder">конструктора</a> и вставьте в профиль. Проверьте, видны ли первые слова и понятно ли, что получит читатель.</p>
+<h3><span class="num">04</span>Добавьте ссылку на другой свой профиль</h3><p>Анастасия предлагает добавить ссылку хотя бы на одну другую страницу. <strong>Уточнение команды курса.</strong> Если Вы уже ведёте другой блог, готовы показать его читателям и на площадке есть такая возможность, добавьте ссылку и проверьте, куда она ведёт. <strong>Если второй площадки или нужного поля нет, пропустите этот шаг.</strong></p>
+<a class="btn" href="#final">Подготовить ответы для тетради ↓</a></div></section>
+<section id="final"><div class="wrap"><div class="label">10 / Итоги модуля 1</div><h2>Что сохранить для&nbsp;итогового задания</h2>
+<p>Запишите данные на момент сдачи. Если канал закрытый, уточните у куратора, как показать его без публикации приглашения. В следующем уроке Вы сможете перенести их в свою копию рабочей тетради.</p>
+<label for="url">Ссылка на основной профиль или канал</label><input id="url" type="url" data-save placeholder="Вставьте ссылку со своей страницы" autocomplete="off">
+<label for="about">Одно предложение о теме блога и читателе</label>
+<textarea id="about" data-save rows="3" placeholder="Веду блог для работающих мам о том, как находить время на домашние тренировки."></textarea>
+<label for="followers">Сколько подписчиков сейчас, даже если их 0?</label><input type="text" id="followers" data-save inputmode="numeric" placeholder="0" autocomplete="off">
+<label class="check"><input type="checkbox"><span>Скриншот главной страницы блога сохранён на устройстве.</span></label>
+<p><strong>Скриншот сделайте в самой соцсети.</strong> Прикрепите его в тетради отдельно. Кнопка копирует только текстовые ответы.</p>
+<div class="actions"><button id="copyFinal" class="btn">Скопировать ответы для рабочей тетради</button></div>
+<p id="finalStatus" role="status"></p>
+<p>Копирование оставляет текст в буфере обмена. Вставьте его в тетрадь. Отправка задания проходит в GetCourse.</p>
+<div class="actions"><a href="#top">К началу конспекта ↑</a><button id="clear" class="btn alt">Очистить черновик урока 5</button></div>
+<p id="clearMsg" role="status"></p></div></section></main>
+<footer><div class="wrap">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в Российской Федерации.</div></footer>
+<dialog id="manual"><h3>Скопируйте текст вручную</h3><p>Выберите «Копировать», затем вставьте текст в нужное поле.</p><textarea readonly rows="9" id="export"></textarea><button class="btn" id="close">Закрыть</button></dialog>
 <script>
-  function navTo(id) {
-    const el = document.getElementById(id);
-    if (el) {
-      window.scrollTo({ top: el.offsetTop - 60, behavior: 'smooth' });
-    }
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    const sections = ['intro','photo','nick','bio','checklist','glossary'];
-    const idx = sections.indexOf(id);
-    if (idx > -1) document.querySelectorAll('.nav-btn')[idx].classList.add('active');
-  }
-  function toggleCheck(item) {
-    item.classList.toggle('checked');
-    updateProgress();
-  }
-  function updateProgress() {
-    const all = document.querySelectorAll('.checklist-item');
-    const done = document.querySelectorAll('.checklist-item.checked');
-    const pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
-    document.getElementById('progress-fill').style.width = pct + '%';
-    document.getElementById('progress-label').textContent = done.length + ' / ' + all.length;
-  }
-  updateProgress();
-  window.addEventListener('scroll', () => {
-    const sections = ['intro','photo','nick','bio','checklist','glossary','task'];
-    const offset = 120;
-    let current = 0;
-    sections.forEach((id, i) => {
-      const el = document.getElementById(id);
-      if (el && window.scrollY + offset >= el.offsetTop) current = i;
-    });
-    document.querySelectorAll('.nav-btn').forEach((b, i) => {
-      b.classList.toggle('active', i === Math.min(current, 5));
-    });
-  });
-</script>
-
-</body>
-</html>
+(()=>{
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim(),say=(id,s)=>$(id).textContent=s;
+const fields=[...document.querySelectorAll('[data-save]'),$('platform')],key='fitstars-profile-m1-5-v1',parts=['reader','help','fact','call'],build=()=>parts.map(val).filter(Boolean).join('\n');
+let manual=false,photo='',seq=0;
+const warning=()=>say('storage','Браузер не разрешает сохранить черновик. Скопируйте текст до закрытия страницы.');
+try{
+ const data=JSON.parse(localStorage.getItem(key)||'{}');
+ for(const f of fields)if(typeof data[f.id]==='string')f.value=data[f.id];
+ manual=data.manual===true
+}catch{warning()}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({...Object.fromEntries(fields.map(f=>[f.id,f.value])),manual}))}catch{warning()}
+}
+function show(){
+ const p=$('platform');
+ if(!p.value)p.selectedIndex=0;
+ const label=p.selectedOptions[0].textContent;
+ say('selected',label);say('mockPlatform',label);
+ for(const d of document.querySelectorAll('[data-place]')){
+ d.hidden=d.dataset.place!==p.value;
+ if(!d.hidden){say('nameLabel',d.dataset.title);say('nickLabel',d.dataset.handle)}
+ }
+ $('displayName').placeholder=p.value==='vk'?'Анна Иванова':'Анна • Тренировки дома';
+ const nick=val('nick'),name=val('displayName');
+ say('mockName',name||$('nameLabel').textContent);
+ say('mockNick',p.value==='tg'&&nick?'@'+nick.replace(/^@/,''):nick);
+ say('nickTip',p.value==='tg'&&nick&&!/^[A-Za-z0-9_]+$/.test(nick)?'Пишите без @. Для публичного имени Telegram подходят латинские буквы, цифры и нижнее подчёркивание.':'');
+ document.querySelectorAll('.demoName').forEach(e=>e.textContent=name||(photo?'Ваше фото':'Анна'));
+ if(!manual)$('description').value=build();
+ say('mockText',val('description')||'Здесь появится описание');
+ say('length','Символов с пробелами – '+Array.from($('description').value).length);
+ say('sync',manual?'Вы редактируете описание вручную. Изменения в строках выше не заменят Ваш текст.':'Описание собирается автоматически.');
+}
+for(const f of fields)f.addEventListener(f.id==='platform'?'change':'input',()=>{
+ if(f.id==='description')manual=f.value!==build();
+ for(const id of ['copyStatus','finalStatus','clearMsg'])say(id,'');
+ show();save()
+});
+$('savedIdeas').hidden=!(val('theme')||val('line'));show();
+$('combine').onclick=()=>{
+ if(!build()){say('sync','Сначала заполните хотя бы одну строку.');return}
+ if(manual&&val('description')&&!confirm('Заменить отредактированное описание текстом из строк?'))return;
+ manual=false;say('copyStatus','');show();save()
+};
+$('import3').onclick=()=>{
+ say('copyStatus','');let found=0,added=0;
+ try{
+ for(const id of ['theme','reader','help','line']){
+ const s=(localStorage.getItem('fitstars-worksheet-topic-'+(id==='theme'?'summary':id))||'').trim();
+ if(s){found++;if(!val(id)){$(id).value=s;added++}}
+ }
+ }catch{say('importStatus','Нет доступа к сохранённым ответам. Заполните строки вручную.');return}
+ $('savedIdeas').hidden=!(val('theme')||val('line'));
+ say('importStatus',!found?'Ответов здесь нет. Откройте конспекты на одном сайте в том же браузере или заполните строки вручную.':added?'Перенесено ответов – '+added+'. Проверьте формулировки для читателя.':'Все подходящие поля уже заполнены. Ваш текст сохранён.');
+ show();save()
+};
+const pics=[...document.querySelectorAll('.portrait')],sample=pics[0].firstElementChild.cloneNode(true),hint=$('portraitHint').textContent;
+function draw(url){
+ if(photo)URL.revokeObjectURL(photo);
+ photo=url;
+ for(const el of pics){
+ const item=url?new Image():sample.cloneNode(true);
+ if(url){item.alt='Ваш портрет';item.src=url}
+ el.replaceChildren(item)
+ }
+ say('portraitHint',url?'Выбранное фото видно только здесь.':hint);show()
+}
+$('picture').onchange=()=>{
+ const file=$('picture').files[0];if(!file)return;
+ const n=++seq,url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{if(n!==seq){URL.revokeObjectURL(url);return}draw(url);say('picStatus','Сравните фото в трёх размерах.')};
+ img.onerror=()=>{URL.revokeObjectURL(url);if(n===seq)say('picStatus','Снимок не открылся. Выберите фото в формате JPG или PNG.')};
+ img.src=url
+};
+$('removePic').onclick=()=>{seq++;$('picture').value='';draw('');say('picStatus','Возвращён пример Анны.')};
+async function copy(s,id){
+ try{await navigator.clipboard.writeText(s);say(id,'Скопировано.')}
+ catch{$('export').value=s;$('manual').showModal();$('export').focus();$('export').select()}
+}
+$('close').onclick=()=>$('manual').close();
+$('manual').onclose=()=>{$('export').value=''};
+$('copyBio').onclick=()=>val('description')?copy(val('description'),'copyStatus'):say('copyStatus','Сначала добавьте описание.');
+$('copyFinal').onclick=()=>{
+ const url=val('url'),about=val('about'),count=val('followers').replace(/\s/g,'');
+ if(!/^https?:\/\/\S+$/i.test(url)||!$('url').validity.valid)return say('finalStatus','Вставьте полную ссылку на профиль, начиная с https:// или http://.');
+ if(!about)return say('finalStatus','Напишите, о чём и для кого Ваш блог.');
+ if(!/^\d+$/.test(count))return say('finalStatus','Укажите число подписчиков цифрами. Можно указать 0.');
+ copy(['Ссылка на блог – '+url,'Тема и читатель – '+about,'Подписчиков – '+count].join('\n'),'finalStatus')
+};
+$('clear').onclick=()=>{
+ if(!confirm('Удалить черновик урока 5 из этого браузера? Ответы урока 3 останутся.'))return;
+ for(const f of fields)f.value='';
+ manual=false;$('savedIdeas').hidden=true;$('removePic').click();
+ document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);
+ for(const id of ['picStatus','copyStatus','importStatus','finalStatus'])say(id,'');
+ try{localStorage.removeItem(key);say('clearMsg','Черновик урока 5 очищен.')}catch{say('clearMsg','Поля очищены. Удаление из памяти браузера не подтверждено.')}
+};
+})();
+</script></body></html>
